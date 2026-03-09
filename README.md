@@ -16,10 +16,14 @@
 - 如需中文排版，建议安装 `Noto Serif SC`、`Noto Sans SC`，或 `SimSun`、`SimHei`
 
 怎么用：
-- 把这个文件夹作为一个 skill 提供给 `Codex`。
-- 让 `Codex` 使用这个 skill 去翻译目标 PDF。
-- `Codex` 会自动完成 PDF 分析、LaTeX 重建、图片裁切和最终编译。
+- `Codex CLI`：
+  - 把这个文件夹放到当前项目的 `.agents/skills/pdf-latex-translate/`，或放到用户目录的 `~/.agents/skills/pdf-latex-translate/`。
+  - 重新启动 `Codex`；如果没有立即出现，重启后会重新扫描 skill。
+- `Codex App`：
+  - 把这个文件夹放到当前工作区的 `.agents/skills/pdf-latex-translate/`，或放到用户目录的 `~/.agents/skills/pdf-latex-translate/`。
+  - 重新打开 `Codex App` 或开启一个新会话后使用这个 skill。
 
 说明：
-- 仓库里的 `scripts/` 是这个 skill 的内部实现，一般不需要手动调用。
+- 本地自定义 skill 一般不需要单独的 `codex` 导入命令，放到 skill 目录即可。
+- 某些较旧或本地定制环境也可能仍然使用 `~/.codex/skills/` 作为用户级 skill 目录。
 - 让 Codex 使用这个 skill 时，请以 [SKILL.md](C:/Users/Hibik1/Documents/GitHub/pdf-translate-skill/SKILL.md) 为入口。
