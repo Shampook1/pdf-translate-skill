@@ -1,0 +1,86 @@
+\documentclass[__DOCUMENT_CLASS_OPTIONS__]{article}
+
+\usepackage[__GEOMETRY_OPTIONS__]{geometry}
+\usepackage{iftex}
+\newcommand{\HeadingFont}{\sffamily\bfseries}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \IfFileExists{xeCJK.sty}{
+    \usepackage{xeCJK}
+    \IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{
+      \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{
+        \IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}}{}
+      }
+    }
+    \IfFontExistsTF{Noto Sans SC}{\setCJKsansfont{Noto Sans SC}}{
+      \IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{
+        \IfFontExistsTF{SimHei}{\setCJKsansfont{SimHei}}{}
+      }
+    }
+  }{}
+\fi
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{csquotes}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.25em}
+\setlength{\columnsep}{__COLUMN_SEP_IN__in}
+\setlength{\columnseprule}{0pt}
+\floatplacement{figure}{tbp}
+\floatplacement{table}{tbp}
+\captionsetup{font=small, labelfont=bf}
+\setlist{nosep}
+\pagestyle{plain}
+\titleformat{\section}{\HeadingFont\Large}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\HeadingFont\large}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\HeadingFont\normalsize}{\thesubsubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.25em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1em}{0.45em}
+\titlespacing*{\subsubsection}{0pt}{0.85em}{0.35em}
+
+\title{\HeadingFont __TITLE_PLACEHOLDER__}
+\author{__AUTHOR_PLACEHOLDER__}
+\date{}
+
+\begin{document}
+
+% Source PDF: __SOURCE_PDF__
+% Notes:
+% __TITLE_NOTES__
+% __FRONT_COMMENTS__
+
+__TITLE_BLOCK_BEGIN__
+\maketitle
+__ABSTRACT_FULLWIDTH_BLOCK__
+__TITLE_BLOCK_END__
+
+__ABSTRACT_FLOWED_BLOCK__
+
+\input{__BODY_FILE__}
+
+\end{document}

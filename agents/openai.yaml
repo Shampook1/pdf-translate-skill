@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF LaTeX Translate"
+  short_description: "Translate PDFs in LaTeX with layout-aware rebuilding."
+  default_prompt: "Use $pdf-latex-translate to translate this PDF into Chinese by reconstructing it in LaTeX while keeping figures, tables, and formulas aligned."
